@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "mouse_enabled": true,
+  "rgb_mode": "activity",
+  "speed": 100,
+  "poll_ms": 5,
+  "debounce_ms": 20,
+  "exit_button": null,
+  "acceleration_enabled": true,
+  "acceleration_delay_seconds": 0.35,
+  "acceleration_ramp_seconds": 0.85,
+  "acceleration_max_multiplier": 3
+}

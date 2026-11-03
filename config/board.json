@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "board_name": "LAFVIN 2.0 inch LCD HAT",
+  "pin_numbering": "BCM",
+  "display": {
+    "module": "T200H7-C14-05",
+    "controller": "ST7789P3",
+    "width": 240,
+    "height": 320,
+    "interface": "4_wire_spi",
+    "spi_bus": 0,
+    "spi_chip_select": 0,
+    "write_only": true,
+    "pins": {
+      "mosi": {
+        "bcm": 10,
+        "physical": 19
+      },
+      "sclk": {
+        "bcm": 11,
+        "physical": 23
+      },
+      "cs": {
+        "bcm": 8,
+        "physical": 24,
+        "active_low": true
+      },
+      "dc": {
+        "bcm": 25,
+        "physical": 22,
+        "command_level": 0,
+        "data_level": 1
+      },
+      "reset": {
+        "bcm": 27,
+        "physical": 13,
+        "active_low": true
+      },
+      "backlight": {
+        "bcm": 24,
+        "physical": 18,
+        "active_low": false
+      }
+    }
+  },
+  "switches": {
+    "sw1": {
+      "bcm": 21,
+      "physical": 40,
+      "bias": "pull_up",
+      "active_low": true
+    },
+    "sw2": {
+      "bcm": 20,
+      "physical": 38,
+      "bias": "pull_up",
+      "active_low": true
+    },
+    "sw3": {
+      "bcm": 16,
+      "physical": 36,
+      "bias": "pull_up",
+      "active_low": true
+    },
+    "sw4": {
+      "bcm": 17,
+      "physical": 11,
+      "bias": "pull_up",
+      "active_low": true
+    },
+    "sw5": {
+      "bcm": 22,
+      "physical": 15,
+      "bias": "pull_up",
+      "type": "travel_switch",
+      "active_low": true
+    }
+  },
+  "joystick": {
+    "up": {
+      "bcm": 5,
+      "physical": 29,
+      "bias": "pull_up",
+      "active_low": true,
+      "net": "A"
+    },
+    "left": {
+      "bcm": 6,
+      "physical": 31,
+      "bias": "pull_up",
+      "active_low": true,
+      "net": "B"
+    },
+    "down": {
+      "bcm": 19,
+      "physical": 35,
+      "bias": "pull_up",
+      "active_low": true,
+      "net": "C"
+    },
+    "right": {
+      "bcm": 26,
+      "physical": 37,
+      "bias": "pull_up",
+      "active_low": true,
+      "net": "D"
+    },
+    "center": {
+      "bcm": 13,
+      "physical": 33,
+      "bias": "pull_up",
+      "active_low": true,
+      "net": "CON"
+    }
+  },
+  "rgb": {
+    "type": "common_anode",
+    "active_low": true,
+    "red": {
+      "bcm": 23,
+      "physical": 16
+    },
+    "green": {
+      "bcm": 12,
+      "physical": 32
+    },
+    "blue": {
+      "bcm": 18,
+      "physical": 12
+    }
+  }
+}

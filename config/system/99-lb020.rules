@@ -1,0 +1,2 @@
+SUBSYSTEM=="misc", KERNEL=="uinput", GROUP="lb020", MODE="0660"
+SUBSYSTEM=="gpio", KERNEL=="gpiochip*", GROUP="gpio", MODE="0660"

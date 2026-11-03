@@ -1,0 +1,7 @@
+[all]
+dtoverlay=mipi-dbi-spi,spi0-0,speed=8000000
+dtparam=compatible=lb020-st7789p3\0panel-mipi-dbi-spi
+dtparam=write-only
+dtparam=width=240,height=320
+dtparam=dc-gpio=25,reset-gpio=27
+dtparam=backlight-gpio=24

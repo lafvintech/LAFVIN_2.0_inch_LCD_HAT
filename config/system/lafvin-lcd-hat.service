@@ -1,0 +1,28 @@
+[Unit]
+Description=LAFVIN 2.0 inch LCD HAT input, virtual mouse and RGB
+After=systemd-udev-trigger.service
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=notify
+NotifyAccess=main
+TimeoutStartSec=20
+User=lb020
+Group=lb020
+SupplementaryGroups=gpio
+ExecStart=/usr/bin/python3 /opt/lb020/hatctl.py run --config /etc/lb020/board.json --runtime-config /etc/lb020/runtime.json --report /var/lib/lb020/last-run.json
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+StateDirectory=lb020
+RuntimeDirectory=lb020
+UMask=0027
+Environment=PYTHONDONTWRITEBYTECODE=1
+
+[Install]
+WantedBy=multi-user.target

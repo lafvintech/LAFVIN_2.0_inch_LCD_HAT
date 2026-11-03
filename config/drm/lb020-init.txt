@@ -1,0 +1,12 @@
+# LB020 ST7789P3, native 240x320 RGB565; experimental DRM trial.
+# The kernel helper performs hardware/software reset before this sequence.
+# Wait conservatively, then use the settings already tested with Python.
+delay 150
+command 0x11
+delay 120
+command 0x3a 0x55
+command 0x36 0x00
+command 0x21
+command 0x13
+command 0x29
+delay 100

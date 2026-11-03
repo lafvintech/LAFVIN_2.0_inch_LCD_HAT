@@ -1,0 +1,9 @@
+#!/bin/sh
+# Keep the dynamically named panel firmware available during early DRM probing.
+set -e
+case "${1:-}" in
+    prereqs) exit 0 ;;
+esac
+: "${DESTDIR:?initramfs build directory is required}"
+mkdir -p "${DESTDIR}/lib/firmware"
+cp -p /lib/firmware/lb020-st7789p3.bin "${DESTDIR}/lib/firmware/lb020-st7789p3.bin"
