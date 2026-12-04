@@ -1,0 +1,118 @@
+.. _tutorial:
+.. _quick-start:
+
+1. Download and Install the Software
+========================================================================
+
+Before you start, follow :ref:`Prepare the Raspberry Pi <preparation-guide>`
+to set up the operating system, attach the HAT, and sign in for the first time.
+Run the commands on the Raspberry Pi using the account you use to sign in to
+the desktop. Make sure the account has ``sudo`` access and the Raspberry Pi
+has an internet connection.
+
+.. _download-source:
+
+Download the Project Files
+------------------------------------------------------------------------
+
+Get the project files from the download link on the purchase page or the link
+provided with your kit. To download the project with Git, run:
+
+.. code-block:: bash
+
+   cd ~
+   git clone https://github.com/lafvintech/LAFVIN_2.0_inch_LCD_HAT.git
+   cd ~/LAFVIN_2.0_inch_LCD_HAT
+
+.. image:: img/clone.png
+   :align: center
+
+-------------------------------------------------------------------------------
+
+List the files in the current directory:
+
+.. code-block:: bash
+
+   ls
+
+The listing should include ``install.py``, ``hatctl.py``, ``uninstall.py``,
+``config/``, and ``lb020/``. Run the installation and example commands from
+this directory.
+
+.. image:: img/files.png
+   :align: center
+
+.. _installation:
+.. _install-check:
+
+Install the Software
+------------------------------------------------------------------------
+
+Exit any other GPIO test programs, then run the pre-installation check:
+
+.. code-block:: bash
+
+   python3 install.py --check
+
+.. image:: img/install1.png
+   :align: center
+
+-------------------------------------------------------------------------------
+
+Once the check passes, run the installer:
+
+.. code-block:: bash
+
+   python3 install.py
+
+The installer requests administrator privileges through ``sudo``, installs
+the required packages, and configures the LCD, desktop orientation, and
+scaling. It also sets up the service that handles mouse input and RGB
+feedback. The installer configures SPI and the LCD driver for you.
+
+.. image:: img/install2.png
+   :align: center
+
+Once the installation succeeds, reboot the Raspberry Pi:
+
+.. code-block:: bash
+
+   sudo reboot
+
+.. warning::
+
+   Reboot manually after a successful installation. If the check or
+   installation reports an error, save the full output and follow
+   :ref:`Troubleshooting <troubleshooting>` before rebooting or continuing.
+
+.. _install-acceptance:
+
+**After rebooting and signing in to the desktop, check the following:**
+
+* The LCD displays the desktop in landscape orientation. A new installation
+  uses a scale of 0.8 by default.
+* The joystick moves the mouse pointer. Button A or a joystick center press
+  acts as the left mouse button, B as the right button, and C as the middle
+  button.
+* The RGB indicator lights blue when you move the joystick, green when you
+  press a mouse button, and red when you press D or the top button. It turns
+  off when there is no input.
+
+If you want the Raspberry Pi to go straight to the desktop on startup, enable
+desktop auto-login in the system login settings.
+
+.. _install-status:
+
+You can also check the status of the mouse and RGB service:
+
+.. code-block:: bash
+
+   lafvin-lcd-hat status
+   systemctl status lafvin-lcd-hat --no-pager
+
+.. image:: img/install3.png
+   :align: center
+
+The service should show ``active (running)``. Verify the display, buttons,
+and RGB indicator by testing them on the HAT. Once setup is complete, see
+:ref:`Use the LCD Desktop <desktop-operation>`.

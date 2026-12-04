@@ -1,0 +1,55 @@
+.. _development:
+
+4. Buttons and RGB Example
+========================================================================
+
+This example prints button events in the terminal and changes the color of
+the RGB indicator. You can use it as a starting point for your own button
+actions.
+
+Run the Example
+------------------------------------------------------------------------
+
+Connect over SSH and go to the project root directory. Quit the game if it
+is running, stop the desktop mouse service, then start the example:
+
+.. code-block:: bash
+
+   sudo systemctl stop lafvin-lcd-hat
+   sudo python3 examples/buttons_rgb.py
+
+.. image:: img/buttons_rgb.png
+   :align: center
+
+Press A for red, B for green, C for blue, or the top button for white. Press
+D to turn off the indicator. The terminal prints button press and release
+events. The LCD continues to show the desktop while joystick mouse control
+is paused.
+
+Press Ctrl+C to quit. Release the joystick and all buttons, then restore
+desktop mouse control:
+
+.. code-block:: bash
+
+   sudo systemctl start lafvin-lcd-hat
+
+.. note::
+
+   Run only one program that uses the HAT buttons at a time. If you see
+   ``GPIO busy``, quit any game or other example that is still running.
+
+Change the LED Colors
+------------------------------------------------------------------------
+
+Open ``examples/buttons_rgb.py`` and find these color settings:
+
+.. code-block:: python
+
+   COLORS = {'SW1/A': ('red',), 'SW2/B': ('green',), 'SW3/C': ('blue',),
+             'SW4/D': (), 'SW5/KEY': ('red', 'green', 'blue')}
+
+The five keys correspond to A, B, C, D, and the top button, in that order.
+Keep the keys as written and edit their color values. To make A light up
+yellow, change its value from ``('red',)`` to ``('red', 'green')``.
+Save the file and run the example again. To add other button actions, put
+your Python code in ``on_press(name, led)``.

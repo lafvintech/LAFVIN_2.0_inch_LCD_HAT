@@ -1,0 +1,53 @@
+.. _maintenance:
+
+5. Update and Uninstall the Software
+========================================================================
+
+Save your desktop work and quit the game if it is running. Run these commands
+from the project root directory.
+
+Update the Software
+------------------------------------------------------------------------
+
+If you downloaded the project with Git, run:
+
+.. code-block:: bash
+
+   git pull --ff-only
+   python3 install.py
+
+If you used a ZIP download, replace the source files with the new version,
+then run ``python3 install.py``. Once installation succeeds, run
+``sudo reboot``. Your saved display settings and custom configuration are
+preserved.
+
+.. _maintenance-uninstall:
+
+Uninstall the Software
+------------------------------------------------------------------------
+
+To set the HAT aside temporarily, switch to
+:ref:`normal mode <mode-normal>`.
+
+.. warning::
+
+   This command removes the project's programs and configuration. Back up
+   ``/etc/lb020/`` first if you want to keep your custom settings. For the
+   uninstall option that keeps user configuration, see the
+   :ref:`Command Reference <command-reference>`.
+
+To remove the software, run this command from an SSH session or a text
+console:
+
+.. code-block:: bash
+
+   python3 uninstall.py
+
+Once the uninstall succeeds, run ``sudo reboot`` to restore the system's
+previous display settings. Shared system dependencies and the downloaded
+source directory remain in place. Shut down the Raspberry Pi and disconnect
+its power before removing the HAT.
+
+Resolve any errors before rebooting. If the uninstall is interrupted, retry
+with the same command. For other issues, see
+:ref:`Troubleshooting <troubleshooting>`.

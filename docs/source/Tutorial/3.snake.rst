@@ -1,0 +1,63 @@
+.. _snake-game:
+
+3. Play Snake
+========================================================================
+
+Once the software is installed and the Raspberry Pi is in HAT mode, you can
+play Snake with the joystick and buttons.
+
+Start the Game
+------------------------------------------------------------------------
+
+.. warning::
+
+   Save your desktop work and start the game from **SSH or a text console**.
+   The game closes the graphical desktop session, including any open
+   applications. When you exit, it restarts the services that were running
+   before you launched the game.
+
+Run this command from the project root directory:
+
+.. code-block:: bash
+
+   sudo python3 games/snake.py
+
+.. _snake-controls:
+
+Game Controls
+------------------------------------------------------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Input
+     - Action
+   * - A or joystick center press
+     - Start, resume after pausing, or play again after the game ends.
+   * - Joystick up, down, left, or right
+     - Turn the snake. You cannot reverse direction immediately.
+   * - B
+     - Pause or resume.
+   * - C
+     - Restart the current game.
+   * - D
+     - Quit the game and return to the desktop.
+
+Each piece of food is worth 10 points. The game ends if the snake hits a
+wall or its own body. You can also press Ctrl+C in the SSH session to quit.
+Quit the game before updating the software, switching modes, or running
+another program that uses the HAT buttons.
+
+.. figure:: /img/product/snake-running.png
+   :alt: Snake gameplay showing the snake, food, and score
+   :width: 320px
+   :align: center
+
+   Gameplay preview rendered by the game.
+
+.. TODO: Replace the preview with a photo of the game running on the LCD.
+
+If the desktop does not return after you quit, follow the
+:ref:`game recovery steps <snake-recovery>`. To test the display or adjust
+game settings, see the :ref:`Command Reference <command-reference>`.

@@ -1,0 +1,88 @@
+.. _desktop-operation:
+
+2. Use the LCD Desktop
+========================================================================
+
+After installation, use the joystick and buttons to control the desktop. The
+settings are saved across reboots.
+
+Controls and RGB Indicator
+------------------------------------------------------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Input
+     - Action
+   * - Joystick up, down, left, right, or diagonally
+     - Moves the mouse pointer. Hold the joystick in one direction to speed
+       up the pointer.
+   * - A or joystick center press
+     - Left mouse button. Click or double-click, or hold it while moving the
+       joystick to drag.
+   * - B
+     - Right mouse button.
+   * - C
+     - Middle mouse button.
+   * - D or the top button
+     - Turns the RGB indicator red.
+
+The RGB indicator lights blue when you move the joystick and green when you
+press a mouse button. It turns off when there is no input.
+
+.. _mode-switching:
+
+Switch Display Modes
+------------------------------------------------------------------------
+
+.. _mode-normal:
+
+Use HDMI or VNC
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Save your work and exit the game if it is running. Then switch to normal
+mode from an SSH session or a text console:
+
+.. code-block:: bash
+
+   sudo lafvin-lcd-hat mode normal
+
+Once the command succeeds, run ``sudo reboot``. After rebooting, the HAT's LCD
+output is disabled and HDMI and VNC use the system's existing display
+settings. Headless VNC needs a separately configured virtual output.
+
+.. _mode-hat:
+
+Switch Back to the HAT Display
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Make sure the HAT is attached, then run:
+
+.. code-block:: bash
+
+   sudo lafvin-lcd-hat mode hat
+
+Once the command succeeds, run ``sudo reboot``. The LCD, joystick, and RGB
+indicator will be available again with their previous settings.
+
+.. note::
+
+   Reboot after switching to either mode. Shut down the Raspberry Pi and
+   disconnect its power before attaching or removing the HAT. Removing the
+   HAT leaves the selected display mode in effect.
+
+.. _parameters:
+
+Optional Desktop Scaling
+------------------------------------------------------------------------
+
+If windows do not fit on the display, run
+``python3 install.py --desktop-scale 0.5`` from the project root directory.
+Once the command succeeds, run ``sudo reboot``. A scale of 0.5 fits more
+content on the screen and makes text smaller. To restore the default scale,
+replace 0.5 with 0.8 in the command. Some apps may still have windows that are
+too large for the display.
+
+The default settings work for everyday use. To adjust mouse speed or RGB
+behavior, see :ref:`Runtime Settings <runtime-fields>`.
