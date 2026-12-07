@@ -3,6 +3,11 @@
 2. Use the LCD Desktop
 ========================================================================
 
+.. figure:: img/desktop.JPG
+   :alt: Snake gameplay showing the snake, food, and score
+   :align: center
+
+
 After installation, use the joystick and buttons to control the desktop. The
 settings are saved across reboots.
 

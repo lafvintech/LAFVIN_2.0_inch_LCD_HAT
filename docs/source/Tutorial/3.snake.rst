@@ -49,14 +49,9 @@ wall or its own body. You can also press Ctrl+C in the SSH session to quit.
 Quit the game before updating the software, switching modes, or running
 another program that uses the HAT buttons.
 
-.. figure:: /img/product/snake-running.png
+.. figure:: img/snake-running.JPG
    :alt: Snake gameplay showing the snake, food, and score
-   :width: 320px
    :align: center
-
-   Gameplay preview rendered by the game.
-
-.. TODO: Replace the preview with a photo of the game running on the LCD.
 
 If the desktop does not return after you quit, follow the
 :ref:`game recovery steps <snake-recovery>`. To test the display or adjust
